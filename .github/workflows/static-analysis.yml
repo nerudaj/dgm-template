@@ -35,6 +35,6 @@ jobs:
 
     - name: Build
       run: |
-        cmake --build --preset msvc-2022-debug
+        cmake --build --preset msvc-2022
       shell: cmd
 
