@@ -24,18 +24,18 @@ jobs:
 
     - name: Configure CMake
       run: |
-        cmake --preset msvc -D USE_NSIS=ON
+        cmake --preset msvc-2022 -D USE_NSIS=ON
       shell: cmd
 
     - name: Build
       run: |
-        cmake --build --preset build-msvc-release
+        cmake --build --preset msvc-2022-release
       shell: cmd
 
     - name: Pack
       working-directory: ${{env.BUILD_DIR}}
       run: |
-        cpack
+        cpack --preset msvc-2022
       shell: cmd
 
     - name: Store artifact

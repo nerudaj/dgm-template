@@ -1,10 +1,10 @@
-[![CI-Windows](https://github.com/nerudaj/dgm-template/actions/workflows/ci-windows.yml/badge.svg?branch=main)](https://github.com/nerudaj/dgm-template/actions/workflows/ci-windows.yml) [![CI-Windows-Ninja-Clang](https://github.com/nerudaj/dgm-template/actions/workflows/ci-windows-ninja.yml/badge.svg)](https://github.com/nerudaj/dgm-template/actions/workflows/ci-windows-ninja.yml) [![CI-Android](https://github.com/nerudaj/dgm-template/actions/workflows/ci-android.yml/badge.svg?branch=main)](https://github.com/nerudaj/dgm-template/actions/workflows/ci-android.yml) [![CI-Ubuntu](https://github.com/nerudaj/dgm-template/actions/workflows/ci-ubuntu.yml/badge.svg)](https://github.com/nerudaj/dgm-template/actions/workflows/ci-ubuntu.yml) [![Static-Analysis](https://github.com/nerudaj/dgm-template/actions/workflows/static-analysis.yml/badge.svg)](https://github.com/nerudaj/dgm-template/actions/workflows/static-analysis.yml)
+[![CI-Windows](https://github.com/nerudaj/dgm-template/actions/workflows/ci-windows.yml/badge.svg?branch=main)](https://github.com/nerudaj/dgm-template/actions/workflows/ci-windows.yml) [![CI-Android](https://github.com/nerudaj/dgm-template/actions/workflows/ci-android.yml/badge.svg?branch=main)](https://github.com/nerudaj/dgm-template/actions/workflows/ci-android.yml) [![CI-Ubuntu](https://github.com/nerudaj/dgm-template/actions/workflows/ci-ubuntu.yml/badge.svg)](https://github.com/nerudaj/dgm-template/actions/workflows/ci-ubuntu.yml) [![Static-Analysis](https://github.com/nerudaj/dgm-template/actions/workflows/static-analysis.yml/badge.svg)](https://github.com/nerudaj/dgm-template/actions/workflows/static-analysis.yml)
 
 # dgm project template
 
 ## AI Contribution Policy
 
-AI-generated contributions are prohibited, because other OSS projects could lose their collective minds if they ever wanted to depend on this project.
+AI-generated contributions are prohibited.
 
 ## Table of Contents
 
@@ -14,7 +14,7 @@ AI-generated contributions are prohibited, because other OSS projects could lose
   - [Propagating CMake variables into native code](#propagating-cmake-variables-into-native-code)
 - [Building for Windows](#building-for-windows)
   - [Dependencies](#dependencies)
-  - [Setup](#setup)
+  - [Configuration & compilation](#configuration--compilation)
 - [Building for Android](#building-for-android)
   - [Dependencies](#dependencies-1)
   - [Setup](#setup-1)
@@ -53,30 +53,22 @@ If you need to reference certain CMake variable values in native code, add them 
 
 ### Dependencies
 
-* Visual Studio 2022 (v17.12+) with platform toolset v143
-  * If you want to use newer Visual Studio, you can edit `CMakePresets.json` and change the name of the generator for `msvc` preset.
-* CMake v3.28.1+
-* Optional: NSIS v3+ (for packaging)
+* CMake v4.4.0
+* C++23-supporting compiler:
+  * Visual Studio 2022 (v17.12+) with platform toolset v143 and CMake Tools installed
+  * OR
+  * Clang (UCRT) v18+ and Ninja
+* Optional: NSIS v3+ (for packagin)
 
-### Setup
+### Configuration & compilation
 
-Configure cmake:
-
-```sh
-# If USE_NSIS=ON, configures CPack to use NSIS instead of ZIP (generates installer)
-cmake --preset msvc [-D USE_NSIS=ON]
-```
-
-This will generate a `<project-name>.sln` file inside `_build`. You can open it in Visual Studio and work from there. When you use `-D USE_NSIS=ON`, CPack will use NSIS (must be installed) instead of ZIP for packaging.
-
-> NOTE: If you have CMake tools installed with MSVC, you don't have to even invoke CMake manually. Just open the repo in MSVC, it will prompt you for the configure preset and configure for you. Same goes for Visual Studio Code.
-
-Or you can build the whole thing from the command line:
+The simplest option is just opening the repo in the IDE of your choice (tested in Visual Studio Code and MSVC). This project has CMakePresets.json and sane IDEs pick it up and know what to do about it. For manual compilation from clone to installer:
 
 ```sh
-cmake --build _build --config Release
-ctest --test-dir _build -C Release
-cpack --config _build/CPackConfig.cmake
+cmake --preset msvc -D USE_NSIS=ON
+cmake --build --preset msvc-release
+ctest --preset msvc -C Release
+cpack --preset msvc-release
 ```
 
 ## Building for Android
@@ -109,14 +101,11 @@ The `Release-Android` pipeline is capable of automatically signing the release A
 
 ## Building for Ubuntu
 
-The supported compiler is Clang 18 (and presumably anything newer will work). However, Clang uses libc++ implementation from GCC which has some troubles with std::ranges, so you also need to install Clang's implementation of libc++ and link that.
-
-First, make sure you have package `libc++-dev` installed (and also X window development libraries), then select it during configuration:
+The supported compiler is Clang 18 (and presumably anything newer will work). For required apt packages, refer to the [CI file](.github/workflows/ci-ubuntu.yml). Note that the default `clang` usually refers to something older and Clang installed manually via `llvm.sh` creates symlink such as `clang++-18`. If this is the case for you, you need to set the environment variable `CLANG_SUFFIX` to `-<yourversion>`. In case of `clang++-18`, it would be `-18`. This is a workaround for CMakePresets.json so I don't need to make a preset for every single compiler version.
 
 ```sh
-sudo apt install libxrandr-dev libxcursor-dev libxi-dev libc++-dev
-cmake --preset clang-debug
-cmake --build --preset build-clang-debug
+cmake --preset clang
+cmake --build --preset build-clang[-release]
 ```
 
 ## Who's using dgm-template?
@@ -124,6 +113,7 @@ cmake --build --preset build-clang-debug
  * [Rend](https://nerudaj.itch.io/Rend) - Retro arena FPS
  * [MagRider](https://nerudaj.itch.io/MagRider) - Magnetic platformer
  * [Mansion Malevolence](https://nerudaj.itch.io/MansionMalevolence) - Resident Evil demaked into a solitaire card game
+ * [Rend: Infestation](https://nerudaj.itch.io/rend-infestation) - Top-down twin-stick shooter in the vein of Alien Shooter 2
 
 ## Known issues
 
