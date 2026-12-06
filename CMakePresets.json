@@ -1,93 +1,97 @@
 {
-    "version": 10,
-    "cmakeMinimumRequired": {
-        "major": 4,
-        "minor": 4,
-        "patch": 0
-    },
-    "configurePresets": [
-        {
-            "name": "base",
-            "hidden": true,
-            "binaryDir": "${sourceDir}/_build-${presetName}",
-            "cacheVariables": {
-                "CMAKE_CXX_EXTENSIONS": "OFF"
-            }
-        },
-        {
-            "name": "clang",
-            "inherits": "base",
-            "generator": "Ninja Multi-Config",
-            "cacheVariables": {
-                "CMAKE_C_COMPILER": "clang$penv{CLANG_SUFFIX}",
-                "CMAKE_CXX_COMPILER": "clang++$penv{CLANG_SUFFIX}",
-                "CMAKE_CXX_FLAGS": "-stdlib=libc++"
-            }
-        },
-        {
-            "name": "msvc-2022",
-            "inherits": "base",
-            "generator":"Visual Studio 17 2022",
-            "architecture": "x64",
-            "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows" }
-        }
-    ],
-    "buildPresets": [
-        {
-            "name": "clang",
-            "configurePreset": "clang",
-            "configuration": "Debug"
-        },
-        {
-            "name": "clang-release",
-            "configurePreset": "clang",
-            "configuration": "Release"
-        },
-        {
-            "name": "msvc-2022",
-            "configurePreset": "msvc-2022",
-            "configuration": "Debug"
-        },
-        {
-            "name": "msvc-2022-release",
-            "configurePreset": "msvc-2022",
-            "configuration": "Release"
-        }
-    ],
-    "testPresets": [
-        {
-            "name": "clang",
-            "configurePreset": "clang",
-            "configuration": "Debug",
-            "output": {
-                "outputOnFailure": true
-            }
-        },
-        {
-            "name": "clang-release",
-            "configurePreset": "clang",
-            "configuration": "Release",
-            "output": {
-                "outputOnFailure": true
-            }
-        },
-        {
-            "name": "msvc-2022",
-            "configurePreset": "msvc-2022",
-            "configuration": "Debug",
-            "output": {
-                "outputOnFailure": true
-            }
-        },
-        {
-            "name": "msvc-2022-release",
-            "configurePreset": "msvc-2022",
-            "configuration": "Release",
-            "output": {
-                "outputOnFailure": true
-            }
-        }
-    ],
+	"version": 9,
+	"cmakeMinimumRequired": {
+		"major": 4,
+		"minor": 4,
+		"patch": 0
+	},
+	"configurePresets": [
+		{
+			"name": "base",
+			"hidden": true,
+			"binaryDir": "${sourceDir}/_build-${presetName}",
+			"cacheVariables": {
+				"CMAKE_CXX_EXTENSIONS": "OFF"
+			}
+		},
+		{
+			"name": "clang",
+			"inherits": "base",
+			"generator": "Ninja Multi-Config",
+			"cacheVariables": {
+				"CMAKE_C_COMPILER": "clang$penv{CLANG_SUFFIX}",
+				"CMAKE_CXX_COMPILER": "clang++$penv{CLANG_SUFFIX}",
+				"CMAKE_CXX_FLAGS": "-stdlib=libc++"
+			}
+		},
+		{
+			"name": "msvc-2022",
+			"inherits": "base",
+			"generator": "Visual Studio 17 2022",
+			"architecture": "x64",
+			"condition": {
+				"type": "equals",
+				"lhs": "${hostSystemName}",
+				"rhs": "Windows"
+			}
+		}
+	],
+	"buildPresets": [
+		{
+			"name": "clang",
+			"configurePreset": "clang",
+			"configuration": "Debug"
+		},
+		{
+			"name": "clang-release",
+			"configurePreset": "clang",
+			"configuration": "Release"
+		},
+		{
+			"name": "msvc-2022",
+			"configurePreset": "msvc-2022",
+			"configuration": "Debug"
+		},
+		{
+			"name": "msvc-2022-release",
+			"configurePreset": "msvc-2022",
+			"configuration": "Release"
+		}
+	],
+	"testPresets": [
+		{
+			"name": "clang",
+			"configurePreset": "clang",
+			"configuration": "Debug",
+			"output": {
+				"outputOnFailure": true
+			}
+		},
+		{
+			"name": "clang-release",
+			"configurePreset": "clang",
+			"configuration": "Release",
+			"output": {
+				"outputOnFailure": true
+			}
+		},
+		{
+			"name": "msvc-2022",
+			"configurePreset": "msvc-2022",
+			"configuration": "Debug",
+			"output": {
+				"outputOnFailure": true
+			}
+		},
+		{
+			"name": "msvc-2022-release",
+			"configurePreset": "msvc-2022",
+			"configuration": "Release",
+			"output": {
+				"outputOnFailure": true
+			}
+		}
+	],
 	"packagePresets": [
 		{
 			"name": "msvc-2022-release",
