@@ -1,4 +1,4 @@
-name: Release-Window
+name: Release-Windows
 
 on:
   push:
@@ -18,6 +18,11 @@ jobs:
       with:
         fetch-depth: 0
         tags: true
+
+    - name: Setup cmake
+      uses: jwlawson/actions-setup-cmake@v2
+      with:
+        cmake-version: '4.4.0'
 
     - name: Check version
       run: cmake --version
