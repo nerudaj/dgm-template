@@ -15,6 +15,9 @@ env:
 jobs:
   build:
     runs-on: windows-2022
+    strategy:
+      matrix:
+        compiler: [ "msvc-2022", "clang" ]
 
     steps:
     - uses: actions/checkout@v4
@@ -22,34 +25,26 @@ jobs:
         fetch-depth: 0
         tags: true
 
+    - name: Setup cmake
+      uses: jwlawson/actions-setup-cmake@v2
+      with:
+        cmake-version: '4.4.0'
+
     - name: Check version
       run: cmake --version
 
     - name: Configure CMake
       run: |
-        cmake --preset msvc
+        cmake --preset ${{ matrix.compiler }}
       shell: cmd
 
     - name: Build
       run: |
-        cmake --build --preset build-msvc-debug
+        cmake --build --preset ${{ matrix.compiler }}
       shell: cmd
 
     - name: Test
-      working-directory: ${{env.BUILD_DIR}}
       run: |
-        ctest -C Debug --output-on-failure
+        ctest --preset ${{ matrix.compiler }} -C Debug
       shell: cmd
 
-    - name: Pack
-      working-directory: ${{env.BUILD_DIR}}
-      run: |
-        cpack -C Debug
-      shell: cmd
-
-    - name: Store artifact
-      uses: actions/upload-artifact@v4
-      with:
-        name: Windows-CI-Build
-        path: ${{env.BUILD_DIR}}/*.zip
-        retention-days: 1

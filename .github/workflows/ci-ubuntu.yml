@@ -23,7 +23,11 @@ jobs:
     - name: Setup cmake
       uses: jwlawson/actions-setup-cmake@v2
       with:
-        cmake-version: '4.0.3'
+        cmake-version: '4.4.0'
+
+    - name: Check cmake version
+      run: cmake --version
+
 
     - name: Setup essential packages
       run: |
@@ -37,18 +41,14 @@ jobs:
         chmod +x llvm.sh
         sudo ./llvm.sh ${{ matrix.clang }}
       shell: bash
-
-    - name: Check cmake version
-      run: cmake --version
-
     - name: Configure CMake
       run: |
-        cmake --preset clang-debug
+        cmake --preset clang
       shell: bash
 
     - name: Build
       run: |
-        cmake --build --preset build-clang-debug
+        cmake --build --preset build-clang
       shell: bash
 
     # NOTE: No tests because X server is returning errors

@@ -106,7 +106,10 @@ void RenderingEngine::renderWorld(dgm::Window& window)
 
     pipeline.addFace(
         scene.dummy.body.getCenter(),
-        sf::FloatRect(scene.dummy.animation.getCurrentFrame()),
+        sf::FloatRect(
+            atlas.atlas.getAnimationStates(atlas.mrguyAnimationsLocation)
+                .at(scene.dummy.animation.getStateName())
+                .getFrame(scene.dummy.animation.getCurrentFrameIndex())),
         sf::degrees(0),
         { scene.dummy.facingLeft ? -1.f : 1.f, 1.f });
 

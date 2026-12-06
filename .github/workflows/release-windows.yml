@@ -1,4 +1,4 @@
-name: Release-Window
+name: Release-Windows
 
 on:
   push:
@@ -19,23 +19,28 @@ jobs:
         fetch-depth: 0
         tags: true
 
+    - name: Setup cmake
+      uses: jwlawson/actions-setup-cmake@v2
+      with:
+        cmake-version: '4.4.0'
+
     - name: Check version
       run: cmake --version
 
     - name: Configure CMake
       run: |
-        cmake --preset msvc -D USE_NSIS=ON
+        cmake --preset msvc-2022 -D USE_NSIS=ON
       shell: cmd
 
     - name: Build
       run: |
-        cmake --build --preset build-msvc-release
+        cmake --build --preset msvc-2022-release
       shell: cmd
 
     - name: Pack
       working-directory: ${{env.BUILD_DIR}}
       run: |
-        cpack
+        cpack --preset msvc-2022
       shell: cmd
 
     - name: Store artifact
